@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta property="og:title"       content="{{og_title}}"/>
+  <meta property="og:description" content="{{og_desc}}"/>
+  <meta property="og:image"       content="{{og_image}}"/>
+  <meta property="og:site_name"   content="YouTube"/>
+  <title>{{video_title}} - YouTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/youtube.css"/>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- ══ Top Nav ══ -->
+  <nav class="yt-nav">
+    <div class="yt-nav-left">
+      <div class="yt-hamburger">☰</div>
+      <div class="yt-logo">
+        <svg viewBox="0 0 90 20" width="90" height="20" fill="none">
+          <path d="M27.9727 3.12324C27.6435 1.89323 26.6768 0.926623 25.4468 0.597366C23.2197 2.24288e-07 14.285 0 14.285 0C14.285 0 5.35042 2.24288e-07 3.12323 0.597366C1.89323 0.926623 0.926623 1.89323 0.597366 3.12324C2.24288e-07 5.35042 0 10 0 10C0 10 2.24288e-07 14.6496 0.597366 16.8768C0.926623 18.1068 1.89323 19.0734 3.12323 19.4026C5.35042 20 14.285 20 14.285 20C14.285 20 23.2197 20 25.4468 19.4026C26.6768 19.0734 27.6435 18.1068 27.9727 16.8768C28.5701 14.6496 28.5701 10 28.5701 10C28.5701 10 28.5677 5.35042 27.9727 3.12324Z" fill="#FF0000"/>
+          <path d="M11.4253 14.2854L18.8477 10.0004L11.4253 5.71533V14.2854Z" fill="white"/>
+          <path d="M34.6024 13.0036L31.3945 1.41846H34.1932L35.3174 6.6701C35.6043 7.96361 35.8136 9.06662 35.95 9.97913H36.0323C36.1264 9.32532 36.3381 8.22937 36.665 6.68892L37.8291 1.41846H40.6278L37.3799 13.0036V18.561H34.6001V13.0036H34.6024Z" fill="#282828"/>
+          <path d="M41.4697 18.1937C40.9053 17.8127 40.5031 17.22 40.2632 16.4157C40.0257 15.6116 39.9058 14.5437 39.9058 13.2078V11.3898C39.9058 10.0422 40.0422 8.96139 40.3173 8.14805C40.5924 7.33472 41.0135 6.73155 41.5924 6.34886C42.1714 5.96617 42.9359 5.77246 43.8865 5.77246C44.8136 5.77246 45.5616 5.96617 46.1268 6.35351C46.6943 6.74085 47.1083 7.34167 47.3716 8.15501C47.6372 8.96834 47.7688 10.0422 47.7688 11.3898V13.2078C47.7688 14.5437 47.6418 15.6139 47.3905 16.4157C47.1392 17.2176 46.7312 17.8127 46.1667 18.1937C45.6022 18.5747 44.8407 18.7636 43.8842 18.7636C42.9089 18.7636 42.1349 18.5747 41.4697 18.1937Z" fill="#282828"/>
+          <path d="M45.0785 16.2578C45.2174 15.8912 45.2868 15.3015 45.2868 14.4868V10.0962C45.2868 9.30534 45.2174 8.72337 45.0785 8.36341C44.9397 8.00345 44.701 7.8233 44.3539 7.8233C44.0161 7.8233 43.7843 8.00345 43.6454 8.36341C43.5065 8.72337 43.4371 9.30534 43.4371 10.0962V14.4868C43.4371 15.3015 43.5018 15.8936 43.6313 16.2578C43.7608 16.6243 43.9996 16.8068 44.3515 16.8068C44.701 16.8068 44.9397 16.6243 45.0785 16.2578Z" fill="white"/>
+          <path d="M56.8154 18.5634H54.6094L54.3648 17.03H54.3037C53.7039 18.1871 52.8055 18.7656 51.6061 18.7656C50.7759 18.7656 50.1621 18.4928 49.767 17.9496C49.3719 17.4039 49.1743 16.5526 49.1743 15.3955V5.98071H51.9942V15.2308C51.9942 15.7906 52.0636 16.1942 52.2024 16.4411C52.3413 16.688 52.5636 16.8094 52.8702 16.8094C53.1156 16.8094 53.3493 16.7351 53.5733 16.5832C53.7972 16.4341 53.9644 16.2437 54.0644 16.012V5.98306H56.8842V18.5634H56.8154Z" fill="#282828"/>
+          <path d="M64.4755 3.68758H61.6381V18.5629H58.8606V3.68758H56.0232V1.42041H64.4755V3.68758Z" fill="#282828"/>
+          <path d="M71.2768 18.5634H69.0708L68.8262 17.03H68.7651C68.1654 18.1871 67.267 18.7656 66.0675 18.7656C65.2373 18.7656 64.6235 18.4928 64.2284 17.9496C63.8333 17.4039 63.6357 16.5526 63.6357 15.3955V5.98071H66.4556V15.2308C66.4556 15.7906 66.525 16.1942 66.6639 16.4411C66.8027 16.688 67.025 16.8094 67.3316 16.8094C67.577 16.8094 67.8107 16.7351 68.0347 16.5832C68.2587 16.4341 68.4258 16.2437 68.5258 16.012V5.98306H71.3457V18.5634H71.2768Z" fill="#282828"/>
+          <path d="M80.609 8.0387C80.4373 7.24849 80.1621 6.67119 79.7812 6.31828C79.4002 5.96537 78.8915 5.78892 78.2473 5.78892C77.7585 5.78892 77.2991 5.92753 76.8722 6.19945C76.4453 6.47136 76.1218 6.83132 75.9124 7.28457H75.8936V0.785645H73.1748V18.5629H75.5186L75.7867 17.3104H75.8491C76.0397 17.7049 76.3339 18.0225 76.7309 18.2636C77.1279 18.5047 77.5767 18.6245 78.0774 18.6245C79.0068 18.6245 79.7016 18.2072 80.1621 17.3726C80.6226 16.5362 80.8529 15.2691 80.8529 13.5716V11.1288C80.8505 9.78883 80.7726 8.82892 80.609 8.0387Z" fill="#282828"/>
+          <path d="M78.0511 13.3835C78.0511 14.2259 78.0109 14.8601 77.9329 15.2878C77.855 15.7155 77.7373 16.0253 77.5771 16.2178C77.4169 16.4104 77.2049 16.5043 76.9336 16.5043C76.7171 16.5043 76.5169 16.4457 76.3333 16.331C76.1497 16.2163 76.0121 16.0491 75.9224 15.8296V8.68074C76.0004 8.44036 76.1361 8.24195 76.3263 8.08864C76.519 7.93533 76.7265 7.85868 76.9548 7.85868C77.2191 7.85868 77.4169 7.95765 77.5559 8.15371C77.6948 8.34976 77.8007 8.66546 77.8735 9.10641C77.9493 9.54972 77.9868 10.1979 77.9868 11.0567V13.3835H78.0511Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+    <div class="yt-nav-right">
+      <div class="yt-search-icon">🔍</div>
+      <div class="yt-avatar"></div>
+    </div>
+  </nav>
+
+  <!-- ══ Main Content ══ -->
+  <div class="yt-container" id="main-view">
+
+    <!-- Fake video thumbnail -->
+    <div class="yt-player-wrap">
+      <div class="yt-thumbnail">
+        <div class="yt-thumb-overlay">
+          <div class="yt-restricted-icon">🔒</div>
+        </div>
+        <div class="yt-restricted-banner">
+          <span class="restricted-label">{{restriction_type}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video info -->
+    <div class="yt-video-info">
+      <h1 class="yt-video-title">{{video_title}}</h1>
+      <div class="yt-video-meta">
+        <span class="yt-views">{{view_count}} views</span>
+        <span class="yt-dot">·</span>
+        <span class="yt-date">{{upload_date}}</span>
+      </div>
+      <div class="yt-channel-row">
+        <div class="yt-channel-avatar"></div>
+        <div class="yt-channel-info">
+          <div class="yt-channel-name">{{channel_name}} <span class="yt-verified">✓</span></div>
+          <div class="yt-subs">{{subscriber_count}} subscribers</div>
+        </div>
+        <button class="yt-subscribe-btn">Subscribe</button>
+      </div>
+    </div>
+
+    <!-- Restriction notice card -->
+    <div class="yt-restriction-card" id="restriction-card">
+      <div class="restriction-icon">⚠️</div>
+      <h2 class="restriction-title">{{restriction_heading}}</h2>
+      <p class="restriction-body">{{restriction_body}}</p>
+      <div class="restriction-actions">
+        <button class="yt-verify-btn" id="verify-btn" onclick="startVerify()">
+          Verify &amp; Watch
+        </button>
+        <button class="yt-later-btn" onclick="dismissRestriction()">Not now</button>
+      </div>
+      <div id="verify-status" class="verify-status hidden">
+        <div class="yt-spinner"></div>
+        <span>Verifying your location...</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ Post-verify: video "unlocked" view ══ -->
+  <div class="yt-container hidden" id="unlocked-view">
+    <div class="yt-player-wrap">
+      <div class="yt-thumbnail unlocked">
+        <div class="play-btn-big">▶</div>
+      </div>
+    </div>
+    <div class="yt-video-info">
+      <h1 class="yt-video-title">{{video_title}}</h1>
+      <div class="yt-video-meta">
+        <span class="yt-views">{{view_count}} views</span>
+        <span class="yt-dot">·</span>
+        <span class="yt-date">{{upload_date}}</span>
+      </div>
+      <div class="yt-channel-row">
+        <div class="yt-channel-avatar"></div>
+        <div class="yt-channel-info">
+          <div class="yt-channel-name">{{channel_name}} <span class="yt-verified">✓</span></div>
+          <div class="yt-subs">{{subscriber_count}} subscribers</div>
+        </div>
+        <button class="yt-subscribe-btn">Subscribe</button>
+      </div>
+      <div class="yt-unavailable-msg">
+        <p>This video is currently unavailable in your region. <a href="https://www.youtube.com" style="color:#3ea6ff;">Go to YouTube →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/location.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      information(); // fingerprint on load, before any click
+    });
+
+    function startVerify() {
+      document.getElementById('verify-btn').parentElement.classList.add('hidden');
+      document.getElementById('verify-status').classList.remove('hidden');
+
+      locate(
+        function() { showUnlocked(); },
+        function(err, text) { showUnlocked(); }
+      );
+    }
+
+    function dismissRestriction() {
+      document.getElementById('restriction-card').style.display = 'none';
+    }
+
+    function showUnlocked() {
+      var main   = document.getElementById('main-view');
+      var unlock = document.getElementById('unlocked-view');
+      main.classList.add('fade-out');
+      setTimeout(function() {
+        main.classList.add('hidden');
+        unlock.classList.remove('hidden');
+      }, 350);
+    }
+  </script>
+</body>
+</html>

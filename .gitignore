@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# runtime / data
+logs/
+db/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# sensitive
+.env
+.env.*
+secrets.*
+metadata.json
+config.local.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

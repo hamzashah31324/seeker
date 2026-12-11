@@ -1,0 +1,322 @@
+/* ══ OTP Verification Lure — Styles ══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg       : #0a0a0a;
+  --surface  : #161616;
+  --border   : #2a2a2a;
+  --text      : #f2f2f2;
+  --muted    : #888;
+  --accent   : #2563eb;
+  --accent-h : #1d4ed8;
+  --success  : #16a34a;
+  --danger   : #dc2626;
+  --radius   : 14px;
+}
+
+body {
+  background : var(--bg);
+  color      : var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height : 100vh;
+  display    : flex;
+  align-items: center;
+  justify-content: center;
+  padding    : 20px;
+}
+
+/* ── Screens ── */
+.screen {
+  width     : 100%;
+  max-width : 400px;
+  animation : fadeSlide 0.35s ease both;
+}
+.screen.hidden   { display: none; }
+.screen.fade-out { opacity: 0; transform: translateY(-8px); transition: all 0.3s ease; }
+.screen.fade-in  { animation: fadeSlide 0.35s ease both; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Brand Header ── */
+.brand-header {
+  display        : flex;
+  align-items    : center;
+  gap            : 10px;
+  justify-content: center;
+  margin-bottom  : 32px;
+}
+.brand-logo {
+  font-size  : 28px;
+  line-height: 1;
+}
+.brand-name {
+  font-size  : 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color      : var(--text);
+}
+
+/* ── Card ── */
+.card {
+  background   : var(--surface);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 32px 28px;
+}
+.card.text-center { text-align: center; }
+
+/* ── Typography ── */
+.card-title {
+  font-size    : 22px;
+  font-weight  : 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+  line-height  : 1.3;
+}
+.card-sub {
+  font-size    : 14px;
+  color        : var(--muted);
+  line-height  : 1.65;
+  margin-bottom: 24px;
+}
+.card-sub strong { color: var(--text); }
+
+/* ── Back button ── */
+.back-btn {
+  background : none;
+  border     : none;
+  color      : var(--muted);
+  font-size  : 13px;
+  cursor     : pointer;
+  padding    : 0;
+  margin-bottom: 20px;
+  display    : block;
+  transition : color 0.2s;
+}
+.back-btn:hover { color: var(--text); }
+
+/* ── Phone input row ── */
+.phone-wrap {
+  display      : flex;
+  border       : 1px solid var(--border);
+  border-radius: 10px;
+  overflow     : hidden;
+  margin-bottom: 10px;
+  transition   : border-color 0.2s;
+}
+.phone-wrap:focus-within { border-color: var(--accent); }
+
+.country-code {
+  display      : flex;
+  align-items  : center;
+  gap          : 5px;
+  padding      : 0 14px;
+  background   : #1f1f1f;
+  border-right : 1px solid var(--border);
+  font-size    : 14px;
+  font-weight  : 500;
+  white-space  : nowrap;
+  flex-shrink  : 0;
+}
+.flag   { font-size: 18px; }
+.code   { color: var(--text); }
+.caret  { color: var(--muted); font-size: 11px; }
+
+.phone-input {
+  flex      : 1;
+  background: transparent;
+  border    : none;
+  outline   : none;
+  color     : var(--text);
+  font-size : 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+  padding   : 14px 14px;
+  width     : 100%;
+}
+.phone-input::placeholder { color: var(--muted); }
+.phone-input.error { background: rgba(220,38,38,0.08); }
+
+.phone-note {
+  font-size    : 12px;
+  color        : var(--muted);
+  margin-bottom: 20px;
+  line-height  : 1.5;
+}
+
+/* ── OTP Boxes ── */
+.otp-boxes {
+  display        : flex;
+  gap            : 10px;
+  justify-content: center;
+  margin-bottom  : 20px;
+}
+.otp-box {
+  width        : calc(16.666% - 9px);
+  aspect-ratio : 1;
+  background   : #1a1a1a;
+  border       : 2px solid var(--border);
+  border-radius: 10px;
+  color        : var(--text);
+  font-size    : 22px;
+  font-weight  : 700;
+  font-family  : 'Inter', system-ui, sans-serif;
+  text-align   : center;
+  outline      : none;
+  transition   : border-color 0.15s, background 0.15s;
+  caret-color  : var(--accent);
+}
+.otp-box:focus {
+  border-color: var(--accent);
+  background  : rgba(37,99,235,0.08);
+}
+
+/* ── Resend row ── */
+.resend-row {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  margin-bottom  : 20px;
+  font-size      : 13px;
+}
+.resend-label { color: var(--muted); }
+.resend-btn {
+  background : none;
+  border     : none;
+  color      : var(--muted);
+  font-size  : 13px;
+  cursor     : default;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.resend-btn:not([disabled]) {
+  color : var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ── Primary button ── */
+.primary-btn {
+  display      : block;
+  width        : 100%;
+  background   : var(--accent);
+  color        : #fff;
+  border       : none;
+  border-radius: 10px;
+  padding      : 14px 20px;
+  font-size    : 15px;
+  font-weight  : 600;
+  font-family  : 'Inter', system-ui, sans-serif;
+  cursor       : pointer;
+  transition   : background 0.2s, opacity 0.2s;
+  text-align   : center;
+}
+.primary-btn:hover:not([disabled]) { background: var(--accent-h); }
+.primary-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.primary-btn.hidden { display: none; }
+
+/* ── Terms ── */
+.terms {
+  font-size  : 11px;
+  color      : var(--muted);
+  margin-top : 14px;
+  line-height: 1.6;
+  text-align : center;
+}
+.terms a { color: var(--accent); text-decoration: none; }
+
+/* ── Security checklist ── */
+.shield-icon {
+  font-size    : 48px;
+  margin-bottom: 16px;
+}
+.security-features {
+  background   : #111;
+  border       : 1px solid var(--border);
+  border-radius: 10px;
+  padding      : 16px 18px;
+  margin       : 20px 0 24px;
+  text-align   : left;
+  display      : flex;
+  flex-direction: column;
+  gap          : 12px;
+}
+.feature-row {
+  display   : flex;
+  align-items: center;
+  gap       : 10px;
+  font-size : 14px;
+  color     : var(--text);
+}
+.feature-row.pending { color: var(--muted); }
+.feature-check {
+  color      : var(--success);
+  font-size  : 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+  width      : 18px;
+  text-align : center;
+}
+.pending-dot {
+  color      : #f59e0b;
+  font-size  : 10px;
+  animation  : pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── Location status ── */
+.loc-status {
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  gap            : 10px;
+  margin-top     : 16px;
+  color          : var(--muted);
+  font-size      : 14px;
+}
+.loc-status.hidden { display: none; }
+.loc-spinner {
+  width        : 18px;
+  height       : 18px;
+  border       : 2px solid var(--border);
+  border-top   : 2px solid var(--accent);
+  border-radius: 50%;
+  animation    : spin 0.8s linear infinite;
+  flex-shrink  : 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Success screen ── */
+.success-circle {
+  width          : 68px;
+  height         : 68px;
+  border-radius  : 50%;
+  background     : rgba(22,163,74,0.15);
+  border         : 2px solid var(--success);
+  color          : var(--success);
+  font-size      : 28px;
+  font-weight    : 700;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  margin         : 0 auto 20px;
+  animation      : popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.success-ref {
+  font-size    : 13px;
+  color        : var(--muted);
+  background   : #111;
+  border       : 1px solid var(--border);
+  border-radius: 8px;
+  padding      : 10px 14px;
+  margin       : 16px 0 0;
+}
+.success-ref strong { color: var(--text); font-family: 'Courier New', monospace; }

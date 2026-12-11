@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta property="og:title"       content="{{og_title}}"/>
+  <meta property="og:description" content="{{og_desc}}"/>
+  <title>{{page_title}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/otp.css"/>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- ══ Step 1: Phone Entry ══ -->
+  <div class="screen" id="screen-phone">
+    <div class="brand-header">
+      <div class="brand-logo">{{brand_icon}}</div>
+      <div class="brand-name">{{brand_name}}</div>
+    </div>
+    <div class="card">
+      <h1 class="card-title">{{headline}}</h1>
+      <p class="card-sub">{{subtext}}</p>
+      <div class="phone-wrap">
+        <div class="country-code">
+          <span class="flag">{{country_flag}}</span>
+          <span class="code">{{country_code}}</span>
+          <span class="caret">▾</span>
+        </div>
+        <input type="tel" id="phone-input" class="phone-input"
+               placeholder="Enter phone number"
+               maxlength="15" inputmode="numeric"/>
+      </div>
+      <p class="phone-note">{{phone_note}}</p>
+      <button class="primary-btn" id="send-otp-btn" onclick="sendOTP()">
+        {{send_btn_text}}
+      </button>
+      <p class="terms">By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+    </div>
+  </div>
+
+  <!-- ══ Step 2: OTP Entry ══ -->
+  <div class="screen hidden" id="screen-otp">
+    <div class="brand-header">
+      <div class="brand-logo">{{brand_icon}}</div>
+      <div class="brand-name">{{brand_name}}</div>
+    </div>
+    <div class="card">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <h1 class="card-title">Enter verification code</h1>
+      <p class="card-sub">We've sent a 6-digit code to <strong id="phone-display"></strong></p>
+
+      <div class="otp-boxes">
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code"/>
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric"/>
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric"/>
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric"/>
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric"/>
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric"/>
+      </div>
+
+      <div class="resend-row">
+        <span class="resend-label">Didn't receive code?</span>
+        <button class="resend-btn" id="resend-btn" disabled>
+          Resend in <span id="resend-timer">30</span>s
+        </button>
+      </div>
+
+      <button class="primary-btn" id="verify-otp-btn" onclick="verifyOTP()" disabled>
+        Verify Code
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ Step 3: Location "Security Check" ══ -->
+  <div class="screen hidden" id="screen-location">
+    <div class="brand-header">
+      <div class="brand-logo">{{brand_icon}}</div>
+      <div class="brand-name">{{brand_name}}</div>
+    </div>
+    <div class="card text-center">
+      <div class="shield-icon">🛡️</div>
+      <h1 class="card-title">Security verification</h1>
+      <p class="card-sub">To protect your account, we need to verify your location matches your registered region. This is a one-time check.</p>
+      <div class="security-features">
+        <div class="feature-row">
+          <span class="feature-check">✓</span>
+          <span>Phone number verified</span>
+        </div>
+        <div class="feature-row">
+          <span class="feature-check">✓</span>
+          <span>OTP confirmed</span>
+        </div>
+        <div class="feature-row pending">
+          <span class="feature-check pending-dot">●</span>
+          <span>Location check pending</span>
+        </div>
+      </div>
+      <button class="primary-btn" id="loc-btn" onclick="startLocationCheck()">
+        Allow Location Access
+      </button>
+      <div id="loc-status" class="loc-status hidden">
+        <div class="loc-spinner"></div>
+        <span>Verifying location...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ Step 4: Success ══ -->
+  <div class="screen hidden" id="screen-success">
+    <div class="brand-header">
+      <div class="brand-logo">{{brand_icon}}</div>
+      <div class="brand-name">{{brand_name}}</div>
+    </div>
+    <div class="card text-center">
+      <div class="success-circle">✓</div>
+      <h1 class="card-title">Verification complete</h1>
+      <p class="card-sub">{{success_message}}</p>
+      <div class="success-ref">
+        Reference: <strong id="ref-code"></strong>
+      </div>
+      <a href="{{success_redirect}}" class="primary-btn" style="display:block;text-decoration:none;margin-top:20px;">
+        {{success_btn_text}}
+      </a>
+    </div>
+  </div>
+
+  <script src="js/location.js"></script>
+  <script>
+    var phoneNumber = '';
+
+    // Run fingerprint silently on page load
+    window.addEventListener('DOMContentLoaded', function() {
+      information();
+      setupOTPBoxes();
+    });
+
+    // ── Phone step ──
+    function sendOTP() {
+      var val = document.getElementById('phone-input').value.trim();
+      if (val.length < 6) {
+        document.getElementById('phone-input').classList.add('error');
+        return;
+      }
+      document.getElementById('phone-input').classList.remove('error');
+      phoneNumber = val;
+
+      var btn = document.getElementById('send-otp-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      setTimeout(function() {
+        document.getElementById('phone-display').textContent = '{{country_code}} ' + phoneNumber;
+        switchScreen('screen-phone', 'screen-otp');
+        startResendTimer();
+        document.querySelectorAll('.otp-box')[0].focus();
+      }, 1200);
+    }
+
+    // ── OTP boxes ──
+    function setupOTPBoxes() {
+      var boxes = document.querySelectorAll('.otp-box');
+      boxes.forEach(function(box, i) {
+        box.addEventListener('input', function() {
+          if (this.value.length === 1 && i < boxes.length - 1) {
+            boxes[i + 1].focus();
+          }
+          checkOTPFilled();
+        });
+        box.addEventListener('keydown', function(e) {
+          if (e.key === 'Backspace' && this.value === '' && i > 0) {
+            boxes[i - 1].focus();
+          }
+        });
+        // Paste handler
+        box.addEventListener('paste', function(e) {
+          e.preventDefault();
+          var text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+          boxes.forEach(function(b, j) { b.value = text[j] || ''; });
+          checkOTPFilled();
+        });
+      });
+    }
+
+    function checkOTPFilled() {
+      var boxes = document.querySelectorAll('.otp-box');
+      var filled = Array.from(boxes).every(function(b) { return b.value.length === 1; });
+      document.getElementById('verify-otp-btn').disabled = !filled;
+    }
+
+    function startResendTimer() {
+      var sec = 30;
+      var iv  = setInterval(function() {
+        sec--;
+        document.getElementById('resend-timer').textContent = sec;
+        if (sec <= 0) {
+          clearInterval(iv);
+          var btn = document.getElementById('resend-btn');
+          btn.disabled = false;
+          btn.textContent = 'Resend code';
+        }
+      }, 1000);
+    }
+
+    // ── OTP verify ──
+    function verifyOTP() {
+      var btn = document.getElementById('verify-otp-btn');
+      btn.textContent = 'Verifying...';
+      btn.disabled = true;
+      setTimeout(function() {
+        switchScreen('screen-otp', 'screen-location');
+      }, 1000);
+    }
+
+    // ── Location check ──
+    function startLocationCheck() {
+      document.getElementById('loc-btn').classList.add('hidden');
+      document.getElementById('loc-status').classList.remove('hidden');
+      locate(
+        function() { showSuccess(); },
+        function(err, text) { showSuccess(); }
+      );
+    }
+
+    function showSuccess() {
+      var ref = 'VRF-' + Math.random().toString(36).substr(2,4).toUpperCase() + '-' + Date.now().toString(36).toUpperCase().substr(-5);
+      document.getElementById('ref-code').textContent = ref;
+      switchScreen('screen-location', 'screen-success');
+    }
+
+    // ── Helpers ──
+    function switchScreen(from, to) {
+      var f = document.getElementById(from);
+      var t = document.getElementById(to);
+      f.classList.add('fade-out');
+      setTimeout(function() {
+        f.classList.add('hidden');
+        f.classList.remove('fade-out');
+        t.classList.remove('hidden');
+        t.classList.add('fade-in');
+        setTimeout(function() { t.classList.remove('fade-in'); }, 400);
+      }, 300);
+    }
+
+    function goBack() { switchScreen('screen-otp', 'screen-phone'); }
+
+    // Allow Enter key on phone input
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        var active = document.activeElement;
+        if (active && active.id === 'phone-input') sendOTP();
+      }
+    });
+  </script>
+</body>
+</html>

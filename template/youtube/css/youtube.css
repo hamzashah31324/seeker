@@ -1,0 +1,241 @@
+/* ══ YouTube Restriction Lure — Styles ══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --yt-bg      : #0f0f0f;
+  --yt-surface : #272727;
+  --yt-border  : #3f3f3f;
+  --yt-text    : #f1f1f1;
+  --yt-muted   : #aaaaaa;
+  --yt-red     : #ff0000;
+  --yt-blue    : #3ea6ff;
+}
+
+body {
+  background : var(--yt-bg);
+  color      : var(--yt-text);
+  font-family: 'Roboto', system-ui, sans-serif;
+  min-height : 100vh;
+  font-size  : 14px;
+}
+
+/* ── Nav ── */
+.yt-nav {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 0 16px;
+  height         : 56px;
+  background     : var(--yt-bg);
+  border-bottom  : 1px solid #1f1f1f;
+  position       : sticky;
+  top            : 0;
+  z-index        : 100;
+}
+.yt-nav-left  { display: flex; align-items: center; gap: 16px; }
+.yt-nav-right { display: flex; align-items: center; gap: 16px; }
+.yt-hamburger { font-size: 18px; color: var(--yt-muted); cursor: pointer; }
+.yt-search-icon { font-size: 18px; color: var(--yt-muted); cursor: pointer; }
+.yt-avatar {
+  width        : 32px;
+  height       : 32px;
+  border-radius: 50%;
+  background   : #3f3f3f;
+}
+
+/* ── Container ── */
+.yt-container {
+  max-width: 640px;
+  margin   : 0 auto;
+  padding  : 0 0 60px;
+}
+.yt-container.hidden   { display: none; }
+.yt-container.fade-out { opacity: 0; transition: opacity 0.35s ease; }
+
+/* ── Player / Thumbnail ── */
+.yt-player-wrap { width: 100%; aspect-ratio: 16/9; position: relative; }
+.yt-thumbnail {
+  width           : 100%;
+  height          : 100%;
+  background      : linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  display         : flex;
+  align-items     : center;
+  justify-content : center;
+  position        : relative;
+  overflow        : hidden;
+}
+.yt-thumbnail.unlocked { background: #111; cursor: pointer; }
+.play-btn-big {
+  font-size     : 60px;
+  color         : rgba(255,255,255,0.15);
+  user-select   : none;
+}
+
+/* grid pattern overlay */
+.yt-thumbnail::before {
+  content   : '';
+  position  : absolute;
+  inset      : 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 40px
+  ), repeating-linear-gradient(
+    90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 40px
+  );
+}
+
+.yt-thumb-overlay {
+  position  : absolute;
+  inset      : 0;
+  display   : flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.55);
+  z-index   : 2;
+}
+.yt-restricted-icon { font-size: 48px; }
+.yt-restricted-banner {
+  position  : absolute;
+  bottom    : 0;
+  left      : 0;
+  right     : 0;
+  background: rgba(0,0,0,0.7);
+  padding   : 6px 12px;
+  z-index   : 3;
+}
+.restricted-label {
+  font-size     : 11px;
+  font-weight   : 700;
+  letter-spacing: 1px;
+  color         : #ff4444;
+  text-transform: uppercase;
+}
+
+/* ── Video Info ── */
+.yt-video-info { padding: 12px 16px 0; }
+.yt-video-title {
+  font-size    : 18px;
+  font-weight  : 500;
+  line-height  : 1.4;
+  margin-bottom: 8px;
+  color        : var(--yt-text);
+}
+.yt-video-meta {
+  font-size    : 13px;
+  color        : var(--yt-muted);
+  margin-bottom: 14px;
+}
+.yt-dot { margin: 0 4px; }
+
+.yt-channel-row {
+  display    : flex;
+  align-items: center;
+  gap        : 12px;
+  padding    : 12px 0;
+  border-top : 1px solid var(--yt-border);
+}
+.yt-channel-avatar {
+  width        : 40px;
+  height       : 40px;
+  border-radius: 50%;
+  background   : var(--yt-surface);
+  flex-shrink  : 0;
+}
+.yt-channel-info { flex: 1; }
+.yt-channel-name {
+  font-size  : 14px;
+  font-weight: 500;
+  color      : var(--yt-text);
+}
+.yt-verified { color: var(--yt-muted); font-size: 12px; }
+.yt-subs     { font-size: 12px; color: var(--yt-muted); margin-top: 2px; }
+.yt-subscribe-btn {
+  background   : var(--yt-text);
+  color        : #0f0f0f;
+  border       : none;
+  border-radius: 20px;
+  padding      : 8px 16px;
+  font-size    : 13px;
+  font-weight  : 700;
+  cursor       : pointer;
+  flex-shrink  : 0;
+}
+
+/* ── Restriction Card ── */
+.yt-restriction-card {
+  margin       : 16px;
+  background   : var(--yt-surface);
+  border       : 1px solid var(--yt-border);
+  border-radius: 12px;
+  padding      : 24px 20px;
+  text-align   : center;
+}
+.restriction-icon  { font-size: 36px; margin-bottom: 12px; }
+.restriction-title {
+  font-size    : 17px;
+  font-weight  : 500;
+  color        : var(--yt-text);
+  margin-bottom: 10px;
+  line-height  : 1.4;
+}
+.restriction-body {
+  font-size    : 13px;
+  color        : var(--yt-muted);
+  line-height  : 1.6;
+  margin-bottom: 20px;
+}
+
+.restriction-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.yt-verify-btn {
+  background   : var(--yt-red);
+  color        : #fff;
+  border       : none;
+  border-radius: 20px;
+  padding      : 10px 24px;
+  font-size    : 14px;
+  font-weight  : 700;
+  cursor       : pointer;
+  transition   : background 0.2s;
+}
+.yt-verify-btn:hover { background: #cc0000; }
+.yt-later-btn {
+  background   : transparent;
+  color        : var(--yt-muted);
+  border       : 1px solid var(--yt-border);
+  border-radius: 20px;
+  padding      : 10px 24px;
+  font-size    : 14px;
+  cursor       : pointer;
+}
+.restriction-actions.hidden { display: none; }
+
+/* ── Verify status ── */
+.verify-status {
+  display    : flex;
+  align-items: center;
+  justify-content: center;
+  gap        : 10px;
+  color      : var(--yt-muted);
+  font-size  : 13px;
+  padding    : 8px 0;
+}
+.verify-status.hidden { display: none; }
+.yt-spinner {
+  width        : 18px;
+  height       : 18px;
+  border       : 2px solid var(--yt-border);
+  border-top   : 2px solid var(--yt-red);
+  border-radius: 50%;
+  animation    : spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Unavailable msg ── */
+.yt-unavailable-msg {
+  margin-top : 16px;
+  padding    : 14px;
+  background : var(--yt-surface);
+  border-radius: 8px;
+  font-size  : 13px;
+  color      : var(--yt-muted);
+  line-height: 1.6;
+}
